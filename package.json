@@ -1,0 +1,29 @@
+{
+  "name": "mcp-test",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@alfalab/core-components-button": "^13.1.0",
+    "@alfalab/core-components-gap": "^3.0.1",
+    "@alfalab/core-components-space": "^5.0.1",
+    "@alfalab/core-components-tabs": "^10.0.7",
+    "@alfalab/core-components-tag": "^10.0.2",
+    "@alfalab/core-components-themes": "^15.0.2",
+    "@alfalab/core-components-typography": "^6.0.2",
+    "@alfalab/core-components-vars": "^11.0.1",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react-swc": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  }
+}

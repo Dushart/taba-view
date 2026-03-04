@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--base-bg-secondary, #f2f3f5);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 96px 24px;
+  box-sizing: border-box;
+}
+
+.frame {
+  width: min(720px, 100%);
+}
+

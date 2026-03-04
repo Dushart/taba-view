@@ -1,0 +1,123 @@
+---
+alwaysApply: true
+---
+
+# .cursorrules
+
+## Stack
+- React + TypeScript
+- UI Library: @alfalab/core-components (Alfa-Bank Design System)
+- Docs: https://core-ds.github.io/core-components/master-default/
+
+## CRITICAL: Component Usage Rules
+
+### NEVER create custom UI components when an equivalent exists in @alfalab/core-components.
+### ALWAYS import components from their individual package paths.
+
+## Import Pattern
+Each component has its own package:
+import { Button } from '@alfalab/core-components-button';
+import { Input } from '@alfalab/core-components-input';
+import { Typography } from '@alfalab/core-components-typography';
+import { Modal } from '@alfalab/core-components-modal';
+import { Select } from '@alfalab/core-components-select';
+import { Checkbox } from '@alfalab/core-components-checkbox';
+import { Radio } from '@alfalab/core-components-radio-group';
+import { Tag } from '@alfalab/core-components-tag';
+import { Tooltip } from '@alfalab/core-components-tooltip';
+import { Popover } from '@alfalab/core-components-popover';
+import { Spinner } from '@alfalab/core-components-spinner';
+import { Skeleton } from '@alfalab/core-components-skeleton';
+import { Badge } from '@alfalab/core-components-badge';
+import { Avatar } from '@alfalab/core-components-avatar';
+import { Link } from '@alfalab/core-components-link';
+import { Tabs } from '@alfalab/core-components-tabs';
+import { Slider } from '@alfalab/core-components-slider';
+import { Switch } from '@alfalab/core-components-switch';
+import { DateInput } from '@alfalab/core-components-date-input';
+import { MaskedInput } from '@alfalab/core-components-masked-input';
+import { PhoneInput } from '@alfalab/core-components-phone-input';
+import { Textarea } from '@alfalab/core-components-textarea';
+import { AmountInput } from '@alfalab/core-components-amount-input';
+import { BottomSheet } from '@alfalab/core-components-bottom-sheet';
+import { Drawer } from '@alfalab/core-components-drawer';
+import { Notification } from '@alfalab/core-components-notification';
+import { Toast } from '@alfalab/core-components-toast';
+import { Backdrop } from '@alfalab/core-components-backdrop';
+import { Divider } from '@alfalab/core-components-divider';
+import { Gap } from '@alfalab/core-components-gap';
+import { Grid } from '@alfalab/core-components-grid';
+import { Space } from '@alfalab/core-components-space';
+import { IconButton } from '@alfalab/core-components-icon-button';
+import { Calendar } from '@alfalab/core-components-calendar';
+import { CalendarInput } from '@alfalab/core-components-calendar-input';
+import { SteppedProgressBar } from '@alfalab/core-components-stepped-progress-bar';
+import { ProgressBar } from '@alfalab/core-components-progress-bar';
+import { Table } from '@alfalab/core-components-table';
+import { List } from '@alfalab/core-components-list';
+import { Plate } from '@alfalab/core-components-plate';
+import { Card } from '@alfalab/core-components-card';
+import { FormControl } from '@alfalab/core-components-form-control';
+import { Confirmation } from '@alfalab/core-components-confirmation';
+import { StatusBadge } from '@alfalab/core-components-status-badge';
+import { Amount } from '@alfalab/core-components-amount';
+import { CodeInput } from '@alfalab/core-components-code-input';
+import { Collapse } from '@alfalab/core-components-collapse';
+import { Accordion } from '@alfalab/core-components-accordion';
+import { Dropzone } from '@alfalab/core-components-dropzone';
+import { FileUploadItem } from '@alfalab/core-components-file-upload-item';
+import { Pagination } from '@alfalab/core-components-pagination';
+import { PickerButton } from '@alfalab/core-components-picker-button';
+
+## Figma → Component Mapping Rules
+When parsing Figma layout, map design elements to components:
+
+- Кнопка / Button -> `Button` (props: view="primary/secondary/ghost/outlined", size="xs/s/m/l/xl")
+- Поле ввода / Input -> `Input` (props: label, hint, error, size="s/m/l/xl")
+- Телефон -> `PhoneInput`
+- Дата -> `DateInput` или `CalendarInput`
+- Маска -> `MaskedInput`
+- Сумма -> `AmountInput` или `Amount`
+- Чекбокс -> `Checkbox`
+- Радио -> `RadioGroup` + `Radio`
+- Переключатель -> `Switch`
+- Тег -> `Tag` (props: checked, view)
+- Ссылка -> `Link`
+- Спиннер / Лоадер -> `Spinner`
+- Скелетон -> `Skeleton`
+- Модальное окно -> `Modal` (desktop) + `BottomSheet` (mobile)
+- Уведомление -> `Notification` или `Toast`
+- Бейдж -> `Badge` или `StatusBadge`
+- Аватар -> `Avatar`
+- Табы -> `Tabs`
+- Аккордеон -> `Accordion` или `Collapse`
+- Таблица -> `Table`
+- Прогресс -> `ProgressBar` или `SteppedProgressBar`
+- Карточка -> `Card` или `Plate`
+- Список -> `List`
+- Разделитель -> `Divider`
+- Отступы -> `Gap` или `Space`
+- Сетка -> `Grid`
+- Тултип -> `Tooltip`
+- Поповер -> `Popover`
+- Загрузка файлов -> `Dropzone` + `FileUploadItem`
+- Пагинация -> `Pagination`
+- Форма -> Wrap fields in `FormControl`
+- Код / OTP -> `CodeInput`
+
+## Typography Rules
+import { Typography } from '@alfalab/core-components-typography';
+// Use ONLY: <Typography.Title>, <Typography.TitleMobile>, <Typography.Text>, <Typography.Hint>
+// Never use raw <h1>, <h2>, <p>, <span> for text.
+
+## Themes
+- Always import CSS for default theme at the root of the app/component:
+import '@alfalab/core-components-vars/src/default.css';
+
+## Rules Summary
+1. Check this list before writing any UI — if component exists, use it.
+2. Never write <button>, <input>, <select> bare HTML when @alfalab equivalent exists.
+3. Always use correct import path @alfalab/core-components-[name].
+4. Match Figma component names to the list above and apply correct props.
+5. For layout use Gap, Space, Grid from the library instead of raw div with margin/padding.
+6. If a Figma element has no direct match — only then write a custom component.
